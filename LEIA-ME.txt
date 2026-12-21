@@ -1,0 +1,29 @@
+BAIXADARJ — WL STAFF (Netlify + Discord)
+
+O QUE ESTE PACOTE FAZ
+- Site responsivo para PC e celular.
+- Formulário com 10 perguntas.
+- Quando enviado, o formulário encaminha a inscrição ao canal do Discord associado ao webhook.
+- O endereço secreto do webhook fica no servidor Netlify, nunca no HTML público.
+
+IMPORTANTE
+As inscrições serão vistas por quem tiver acesso ao canal do Discord escolhido. Para que somente você veja, crie um canal privado no seu servidor e dê acesso apenas à sua conta (e aos bots/cargos estritamente necessários).
+
+PUBLICAÇÃO (precisa de um computador)
+1. Crie um repositório no GitHub e envie todos os arquivos desta pasta, mantendo a estrutura:
+   - index.html
+   - netlify/functions/submit-wl.js
+   - netlify.toml
+2. No Netlify, escolha "Add new site" > "Import an existing project" e conecte o repositório.
+3. No Discord, crie um canal privado para receber as WLs. Nas configurações do canal, crie um webhook e copie a URL.
+4. No Netlify: Site configuration > Environment variables > Add a variable:
+   Key: DISCORD_WEBHOOK_URL
+   Value: cole a URL do webhook
+   Salve e faça um novo deploy.
+5. Abra o endereço do site e faça um teste.
+
+SEGURANÇA
+- NÃO coloque a URL do webhook no index.html, em mensagens públicas ou em prints.
+- Se a URL vazar, apague/recrie o webhook no Discord e atualize a variável no Netlify.
+- Não compartilhe o acesso ao painel Netlify ou ao canal privado.
+- Este pacote não guarda uma cópia permanente das respostas em banco de dados; o destino das inscrições é o canal do Discord.
